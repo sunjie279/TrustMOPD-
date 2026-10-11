@@ -1,0 +1,15 @@
+# Created by setup_links.sh; they point at machine-specific locations.
+/data
+/models
+
+# Run outputs: checkpoints are ~13 GB each.
+/runs/*
+!/runs/.gitkeep
+/logs/*
+!/logs/.gitkeep
+
+# Hydra's default run directory, if the trainer is ever launched by hand.
+/training/outputs/
+
+__pycache__/
+*.py[cod]

@@ -1,0 +1,43 @@
+{
+  "_comment": [
+    "s_i -- the per-teacher divisor in w \u221d (||teacher_i - ref|| / s_i)^gamma.",
+    "Measured by calibrate_scales.sh (8 steps, data.seed=1234) on THIS dataset",
+    "at THIS window, under this repository's configuration.",
+    "",
+    "DO NOT RECOMPUTE THESE WITHOUT ALSO RETRAINING.",
+    "The estimator's residual spread is 20-30% (data sampling noise, not",
+    "estimator variance), and s_i enters the weights directly, so a fresh",
+    "calibration yields a slightly different arm. Recompute only when you",
+    "change the dataset or the response window, and retrain with the result.",
+    "",
+    "s_i is NOT a property of the teacher. It is a property of",
+    "(teacher x data distribution x max_response_length):",
+    "  - the three teachers' displacements differ by domain, so a calibration",
+    "    measured on one prompt mixture does not transfer to another.",
+    "  - the window matters because s_i is a mean over RESPONSE tokens and the",
+    "    IF signal is front-loaded, so a longer window admits more tokens with",
+    "    a small ||d_if|| and pulls s_if down.",
+    "That is why `dataset` and `max_response_length` below are asserted by both",
+    "the training entry point and the calibrator, and are part of s_i's",
+    "definition rather than metadata.",
+    "",
+    "`dataset` is the NAME from the dataset's manifest.json, not a path: the",
+    "assertion exists to stop one dataset's calibration being used with a",
+    "different prompt set, and a name preserves that guarantee without pinning",
+    "this repository to one machine's filesystem."
+  ],
+  "teacher_domains": [
+    "math",
+    "code",
+    "if"
+  ],
+  "scales": [
+    3.575282335281372,
+    7.382894992828369,
+    1.6719328165054321
+  ],
+  "calib_steps": 8,
+  "data_seed": 1234,
+  "dataset": "SingleCap",
+  "max_response_length": 8192
+}
